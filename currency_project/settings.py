@@ -11,25 +11,21 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
 from pathlib import Path
-
+from dotenv import load_dotenv
+import os
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
+
+SECRET_KEY = os.getenv('SECRET_KEY')
+# SECRET_KEY = 'mansi-django-currency-converter-secret-key-123'
 
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
+ALLOWED_HOSTS = ['*']
 
-# SECURITY WARNING: keep the secret key used in production secret!
-import os
-SECRET_KEY = os.environ.get('SECRET_KEY')
+DEBUG = True
 
-# SECURITY WARNING: don't run with debug turned on in production!
-ALLOWED_HOSTS = ['currency-converter-swy9.onrender.com']
-import os
-
-DEBUG = False
-
-CSRF_TRUSTED_ORIGINS = ['https://currency-converter-swy9.onrender.com']
+# CSRF_TRUSTED_ORIGINS = ['https://currency-converter-swy9.onrender.com']
 
 
 # Application definition
@@ -85,8 +81,7 @@ DATABASES = {
 }
 
 
-# Password validation
-# https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
+
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -116,11 +111,10 @@ USE_I18N = True
 USE_TZ = True
 
 
-# Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/6.0/howto/static-files/
+
 
 STATIC_URL = 'static/'
-import os
+
 
 STATIC_URL = '/static/'
 
